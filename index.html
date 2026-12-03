@@ -29,7 +29,11 @@ nav{display:flex;gap:6px;flex:1;justify-content:center;overflow-x:auto;scrollbar
 nav a{text-decoration:none;color:var(--tx);font-weight:800;font-size:.9rem;padding:8px 16px;border-radius:99px;white-space:nowrap;transition:background .25s,color .25s}
 nav a:hover{background:var(--bg2)}
 nav a.on{background:linear-gradient(135deg,#d9557f,#8c3a92);color:#fff}
-#tema{width:48px;height:48px;border-radius:50%;border:2px solid var(--bd);background:var(--card);font-size:1.1rem}
+#tema{width:48px;height:48px;border-radius:50%;border:2px solid var(--bd);background:var(--card);font-size:1.1rem;flex:none}
+#pantalla{flex:none;height:48px;min-width:48px;border:0;border-radius:99px;padding:0 14px;font-weight:800;font-size:.86rem;white-space:nowrap;color:#fff;background:linear-gradient(135deg,#c2407a,#7d3088)}
+@media(max-width:1100px){#pantalla{padding:0}#pantalla .txt{display:none}}
+html:fullscreen{font-size:clamp(21px,.6vw + 14px,29px)}
+html:fullscreen #pantalla{display:none}
 #avance{position:absolute;left:0;bottom:0;height:5px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#f08a5d,#e0558a,#a65ac0)}
 @media(max-width:720px){:root{--alto:122px}header{flex-wrap:wrap;align-content:center;row-gap:8px;padding:0 12px}.logo{flex:1}nav{order:3;flex:0 0 100%;justify-content:space-between;gap:2px}nav a{padding:8px 9px;font-size:.86rem}nav a:first-child,nav .el{display:none}nav .neg{text-transform:capitalize}}
 
@@ -261,6 +265,7 @@ footer p{font:italic 600 1.35rem 'Playfair Display',serif}
 <nav id="nav" aria-label="Secciones">
 <a href="#inicio">Inicio</a><a href="#menu">Menú</a><a href="#nosotros">Nosotros</a><a href="#negocio"><span class="el">El </span><span class="neg">negocio</span></a><a href="#visitanos">Visítanos</a>
 </nav>
+<button type="button" id="pantalla" title="Pantalla completa" aria-label="Pantalla completa">⛶<span class="txt"> Pantalla completa</span></button>
 <button id="tema" title="Cambiar tema" aria-label="Cambiar tema">◐</button>
 <div id="avance"></div>
 </header>
@@ -658,6 +663,10 @@ var pendiente=false;
 function pedir(){if(!pendiente){pendiente=true;requestAnimationFrame(mirar)}}
 addEventListener('scroll',pedir,{passive:true});addEventListener('resize',pedir);addEventListener('load',pedir);
 document.addEventListener('toggle',pedir,true);
+
+/* pantalla completa (se sale con Esc); si el equipo no la permite, no se muestra el botón */
+if(!document.documentElement.requestFullscreen||!document.fullscreenEnabled)$('#pantalla').style.display='none';
+$('#pantalla').onclick=function(){document.documentElement.requestFullscreen().catch(function(){})};
 
 $('#tema').onclick=function(){var r=document.documentElement,o=r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches);r.dataset.theme=o?'light':'dark'};
 
