@@ -35,12 +35,13 @@ nav a.on{background:linear-gradient(135deg,#d9557f,#8c3a92);color:#fff}
 html:fullscreen{font-size:clamp(21px,.6vw + 14px,29px)}
 html:fullscreen #pantalla{display:none}
 #avance{position:absolute;left:0;bottom:0;height:5px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#f08a5d,#e0558a,#a65ac0)}
-@media(max-width:720px){:root{--alto:122px}header{flex-wrap:wrap;align-content:center;row-gap:8px;padding:0 12px}.logo{flex:1}nav{order:3;flex:0 0 100%;justify-content:space-between;gap:2px}nav a{padding:8px 9px;font-size:.86rem}nav a:first-child,nav .el{display:none}nav .neg{text-transform:capitalize}}
+@media(max-width:900px){:root{--alto:122px}header{flex-wrap:wrap;align-content:center;row-gap:8px;padding:0 12px}.logo{flex:1}nav{order:3;flex:0 0 100%;justify-content:space-around;gap:2px}nav a{padding:8px 9px;font-size:.86rem}nav a:first-child,nav .el{display:none}nav .neg{text-transform:capitalize}}
+@media(max-width:400px){nav a{padding:8px 5px}header{padding:0 8px}}
 
 /* ---------- estructura ---------- */
 main section.parada{padding:70px 18px 40px;position:relative}
 main section.parada:nth-of-type(odd){background:var(--bg2)}
-.caja{max-width:1040px;margin:0 auto}
+.caja{max-width:49.6rem;margin:0 auto}
 .eyebrow{display:inline-block;font-weight:800;font-size:.9rem;color:#fff;background:linear-gradient(135deg,#c2407a,#7d3088);padding:3px 16px;border-radius:99px;margin-bottom:14px}
 .sub{color:var(--mu);font-size:1.05rem;max-width:46ch}
 .bloque{padding-top:56px}
@@ -235,6 +236,7 @@ dialog[open]{animation:abre .4s cubic-bezier(.2,1.5,.4,1)}
 details{margin-top:18px}
 summary{cursor:pointer;font-weight:800;color:var(--ac)}
 .wrap{overflow-x:auto}
+@media(max-width:700px){#tb,#tb tbody,#tb tr,#tb td,#tb th{display:block}#tb tr:first-child{display:none}#tb tr{padding:12px 0;border-bottom:3px solid var(--bd)}#tb td,#tb th{border:0;padding:2px 0;display:flex;justify-content:space-between;gap:12px;text-align:right}#tb td:first-child,#tb th:first-child{font-weight:800;color:var(--ac);display:block;text-align:left}#tb td[data-c]::before,#tb th[data-c]::before{content:attr(data-c);text-align:left;font-weight:700;color:var(--mu)}}
 table{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:10px}
 td,th{padding:9px 8px;border-bottom:2px solid var(--bd);text-align:right;white-space:nowrap}
 td:first-child,th:first-child{text-align:left}
@@ -256,6 +258,19 @@ td:first-child,th:first-child{text-align:left}
 footer{text-align:center;padding:46px 18px 30px;background:#3d1148;color:#fff}
 footer p{font:italic 600 1.35rem 'Playfair Display',serif}
 
+/* ---------- ajustes para teléfono (van al final para ganar a lo de arriba) ---------- */
+@media(max-width:560px){
+.rejilla.puertas{grid-template-columns:repeat(2,1fr);gap:12px}
+.puerta{padding:14px}.puerta .icono{font-size:2.4rem}.puerta b{font-size:1.1rem}.puerta small{line-height:1.35}.puerta .num{font-size:2.4rem;right:10px}
+#mt{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#mt .chip{border-radius:18px;padding:8px 6px;line-height:1.3}
+.cuad{padding:18px 2px}.cuad span{font-size:.86rem}
+#cajaBtn{padding:10px 18px;right:10px;bottom:10px}#cajaBtn .mi{display:none}
+main section.parada{padding-left:14px;padding-right:14px}
+}
+.rejilla.tres{grid-template-columns:repeat(3,1fr)}
+@media(max-width:699px){.rejilla.tres{grid-template-columns:1fr}}
+@media(max-width:339px){.rejilla.puertas,#areas{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .mov:not(.ya){opacity:1}.col b{opacity:1}}
 </style>
 </head>
@@ -286,13 +301,13 @@ footer p{font:italic 600 1.35rem 'Playfair Display',serif}
 
 <section class="parada" id="recorrido"><div class="caja">
 <h2 class="mov lado">¿Qué se te antoja ver?</h2>
-<div class="rejilla cuatro">
+<div class="rejilla cuatro puertas">
 <a class="card puerta mov crece" href="#menu"><span class="num">1</span><span class="icono">🥐</span><b>Menú</b><small><span id="cuantos">68</span> antojos con precio</small></a>
 <a class="card puerta mov crece" href="#nosotros"><span class="num">2</span><span class="icono">📖</span><b>Nosotros</b><small>Historia, nombre, misión y valores</small></a>
 <a class="card puerta mov crece" href="#negocio"><span class="num">3</span><span class="icono">📊</span><b>El negocio</b><small>Organigrama, FODA, impactos y finanzas</small></a>
 <a class="card puerta mov crece" href="#visitanos"><span class="num">4</span><span class="icono">📍</span><b>Visítanos</b><small>Ubicación, redes y equipo</small></a>
 </div>
-<div class="rejilla" style="margin-top:18px">
+<div class="rejilla tres" style="margin-top:18px">
 <div class="card mov crece"><h3>🥣 Artesanal</h3><p>Repostería de alta calidad con ingredientes selectos.</p></div>
 <div class="card mov crece"><h3>🎨 Creativa</h3><p>Diseños y sabores únicos para tus momentos especiales.</p></div>
 <div class="card mov crece"><h3>🤗 Cercana</h3><p>Trato personalizado, de la receta a la presentación.</p></div>
@@ -430,7 +445,7 @@ footer p{font:italic 600 1.35rem 'Playfair Display',serif}
 </div>
 <div class="card mov" style="margin-top:18px">
 <h3>📍 Paseo Claussen, Mazatlán, Sinaloa</h3>
-<p><b>Terreno de <span data-cuenta="926.66" data-dec="2">926.66</span> m²</b></p>
+<p><b>Terreno de 926.66 m²</b></p>
 <p>Aquí llevamos a cabo el horneado y personalizado de pasteles y postres. De aquí se llevan los pasteles a la otra ubicación o al domicilio del cliente (en caso de mayoreo o algún evento). También se realiza la venta dentro del establecimiento.</p>
 <p><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Paseo+Claussen+Mazatlan+Sinaloa" target="_blank" rel="noopener">🗺️ Buscar en Google Maps</a></p>
 </div>
@@ -550,7 +565,7 @@ var caja={};
 try{var g=JSON.parse(localStorage.getItem('malec-caja')||'{}');Object.keys(g).forEach(function(n){if(PRECIO[n]&&g[n]>0)caja[n]=Math.floor(g[n])})}catch(e){}
 function totales(){var n=0,t=0;Object.keys(caja).forEach(function(k){n+=caja[k];t+=caja[k]*PRECIO[k]});return[n,t]}
 function pintaCaja(){
-  var s=totales(),b=$('#cajaBtn');b.hidden=!s[0];b.textContent='🧁 Mi cajita ('+s[0]+') · '+pesos(s[1]);
+  var s=totales(),b=$('#cajaBtn');b.hidden=!s[0];b.innerHTML='🧁 <span class="mi">Mi cajita </span>('+s[0]+') · '+pesos(s[1]);b.setAttribute('aria-label','Mi cajita: '+s[0]+', '+pesos(s[1]));
   $('#lista').innerHTML=Object.keys(caja).map(function(k){return '<li><span>'+k+'<br><b>'+pesos(caja[k]*PRECIO[k])+'</b></span><button class="paso" data-n="'+k+'" data-d="-1" aria-label="Quitar uno">−</button><b>'+caja[k]+'</b><button class="paso" data-n="'+k+'" data-d="1" aria-label="Agregar uno">+</button></li>'}).join('')||'<li>Todavía no hay antojos.</li>';
   $('#total').textContent='Total: '+pesos(s[1])+' MXN';
   try{localStorage.setItem('malec-caja',JSON.stringify(caja))}catch(e){}
@@ -631,7 +646,7 @@ $$('.mes').forEach(function(b){var i=Number(b.dataset.i);b.onclick=function(){ve
 $('#gUtil').innerHTML='<div class="columnas">'+M.map(function(m,i){return '<div class="col" style="--n:'+i+';--h:'+(UN[i]/topeU*84)+'%" title="'+m+': '+pesos(UN[i])+'"><b>'+Math.round(UN[i]/1000)+'</b><i></i></div>'}).join('')+'</div><div class="ejex">'+M.map(function(m){return '<span>'+m.slice(0,3)+'</span>'}).join('')+'</div>';
 var suma=function(a){return a.reduce(function(x,y){return x+y},0)};
 $('#logro').innerHTML='🚀 En diciembre la utilidad neta fue <b>'+(UN[5]/UN[0]).toFixed(1)+' veces</b> la de julio, y en los 6 meses suma <b>'+pesos(suma(UN))+'</b>.';
-$('#tb').innerHTML='<tr><th>Mes</th><th>Ventas netas</th><th>Punto de equilibrio</th><th>Utilidad neta</th></tr>'+M.map(function(m,i){return '<tr><td>'+m+'</td><td>'+pesos(VN[i])+'</td><td>'+pesos(PE[i])+'</td><td>'+pesos(UN[i])+'</td></tr>'}).join('')+'<tr><th>Total</th><th>'+pesos(suma(VN))+'</th><th>'+pesos(suma(PE))+'</th><th>'+pesos(suma(UN))+'</th></tr>';
+$('#tb').innerHTML='<tr><th>Mes</th><th>Ventas netas</th><th>Punto de equilibrio</th><th>Utilidad neta</th></tr>'+M.map(function(m,i){return '<tr><td>'+m+'</td><td data-c="Ventas">'+pesos(VN[i])+'</td><td data-c="Equilibrio">'+pesos(PE[i])+'</td><td data-c="Utilidad">'+pesos(UN[i])+'</td></tr>'}).join('')+'<tr><th>Total</th><th data-c="Ventas">'+pesos(suma(VN))+'</th><th data-c="Equilibrio">'+pesos(suma(PE))+'</th><th data-c="Utilidad">'+pesos(suma(UN))+'</th></tr>';
 
 /* ===== movimiento al subir y bajar ===== */
 function contar(n){
